@@ -1,0 +1,76 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🏮 昔から伝わる行事 ふくしゅう</title>
+<style>
+:root{--bg:#FFF8EC;--card:#FFFFFF;--ink:#2B2B2B;--sub:#6B6B6B;--blue:#3D7CC9;--green:#3E9B6B;--orange:#E08A2E;--purple:#8B63B8;--red:#D9534F;--ok:#E4F4EA;--ng:#FCE6E4;--line:#E6DCCB}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","BIZ UDPGothic","Yu Gothic",sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+h1{font-size:22px;margin:0}
+.stage{font-size:15px;font-weight:bold;color:#fff;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.bar{height:12px;background:#EFE5D3;border-radius:999px;overflow:hidden;margin-bottom:16px}
+.bar>div{height:100%;background:var(--green);width:0;transition:width .3s}
+.card{background:var(--card);border-radius:18px;padding:22px 20px;box-shadow:0 3px 0 var(--line)}
+.q{font-size:24px;line-height:1.7;margin:0 0 6px}
+.hint{font-size:15px;color:var(--sub);margin:0 0 16px}
+.emoji{font-size:56px;text-align:center;margin:4px 0 10px}
+.fig{text-align:center;margin:4px 0 14px}.fig svg{max-width:100%;height:auto;border-radius:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.opts.one{grid-template-columns:1fr}
+button{font:inherit;cursor:pointer;border:none}
+.opt{background:#F4F1EA;border:3px solid transparent;border-radius:14px;padding:16px 12px;font-size:21px;line-height:1.5;text-align:left;color:var(--ink);min-height:64px}
+.opt.right{background:var(--ok);border-color:var(--green)}.opt.wrong{background:var(--ng);border-color:var(--red)}.opt:disabled{cursor:default}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.btn{background:var(--blue);color:#fff;border-radius:14px;padding:14px 26px;font-size:20px;font-weight:bold}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue);padding:10px 16px;font-size:16px}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;font-size:19px;line-height:1.7;display:none}
+.fb.ok{display:block;background:var(--ok)}.fb.ng{display:block;background:var(--ng)}
+.center{text-align:center}.big{font-size:64px;font-weight:bold;margin:8px 0}
+.stagelist{display:grid;grid-template-columns:1fr;gap:8px;margin:16px 0;text-align:left}
+.stagelist div{border-radius:12px;padding:10px 14px;color:#fff;font-size:18px;font-weight:bold}
+.result{font-size:20px;line-height:1.8}.small{font-size:14px;color:var(--sub)}
+@media (max-width:560px){.opts{grid-template-columns:1fr}.q{font-size:21px}.opt{font-size:19px}h1{font-size:18px}}
+</style></head><body>
+<div class="wrap"><header><h1>🏮 昔から伝わる行事 ふくしゅう</h1><span class="stage" id="stageTag" style="background:var(--blue)">スタート</span></header>
+<div class="bar"><div id="bar"></div></div><div class="card" id="card"></div></div>
+<script>
+const TOP="🎎🎋🌕🍡";const STAGES=[{"name": "何月の行事？", "color": "var(--blue)", "qs": [{"q": "「七草がゆ」は 何月の行事？", "emo": "🥣", "opts": ["1月", "2月", "3月", "10月"], "keep": true, "ans": "1月", "exp": "七草がゆは 1月の行事です。"}, {"q": "「節分」は 何月の行事？", "emo": "👹", "opts": ["1月", "2月", "3月", "6月"], "keep": true, "ans": "2月", "exp": "節分は 2月の行事です。"}, {"q": "「ひな祭り」は 何月の行事？", "emo": "🎎", "opts": ["3月", "4月", "9月", "10月"], "keep": true, "ans": "3月", "exp": "ひな祭りは 3月の行事です。"}, {"q": "「お花見」は 何月の行事？", "emo": "🌸", "opts": ["2月", "4月", "5月", "12月"], "keep": true, "ans": "4月", "exp": "お花見は 4月の行事です。"}, {"q": "「たんごのせっく」は 何月の行事？", "emo": "🎏", "opts": ["5月", "6月", "10月", "12月"], "keep": true, "ans": "5月", "exp": "たんごのせっくは 5月の行事です。"}, {"q": "「田植え」は 何月の行事？", "emo": "🌾", "opts": ["2月", "6月", "8月", "10月"], "keep": true, "ans": "6月", "exp": "田植えは 6月の行事です。"}, {"q": "「七夕」は 何月の行事？", "emo": "🎋", "opts": ["3月", "6月", "7月", "11月"], "keep": true, "ans": "7月", "exp": "七夕は 7月の行事です。"}, {"q": "「おぼん」は 何月の行事？", "emo": "🏮", "opts": ["4月", "6月", "7月", "8月"], "keep": true, "ans": "8月", "exp": "おぼんは 8月の行事です。"}, {"q": "「お月見」は 何月の行事？", "emo": "🌕", "opts": ["6月", "8月", "9月", "10月"], "keep": true, "ans": "9月", "exp": "お月見は 9月の行事です。"}, {"q": "「秋祭り」は 何月の行事？", "emo": "🥁", "opts": ["1月", "7月", "8月", "10月"], "keep": true, "ans": "10月", "exp": "秋祭りは 10月の行事です。"}, {"q": "「七五三」は 何月の行事？", "emo": "👘", "opts": ["8月", "9月", "10月", "11月"], "keep": true, "ans": "11月", "exp": "七五三は 11月の行事です。"}, {"q": "「もちつき」は 何月の行事？", "emo": "🍡", "opts": ["5月", "8月", "11月", "12月"], "keep": true, "ans": "12月", "exp": "もちつきは 12月の行事です。"}], "take": 6}, {"name": "どの行事？", "color": "var(--green)", "qs": [{"q": "神社へおまいりに行き、ちとせあめを食べたりして、子どもの成長をいわう行事は？", "opts": ["七五三", "ひな祭り", "節分", "七夕"], "ans": "七五三", "exp": "七五三は11月。子どもの成長をいわいます。"}, {"q": "もものせっくともいわれ、ひな人形をかざって、子どもが元気に育つようにいのる行事は？", "opts": ["ひな祭り", "七五三", "たんごのせっく", "お月見"], "ans": "ひな祭り", "exp": "ひな祭りは3月。もものせっくともいいます。"}, {"q": "豆をまいたり、自分の年の数の豆を食べたりして、病気やさい害を追いはらう行事は？", "opts": ["節分", "もちつき", "七草がゆ", "秋祭り"], "ans": "節分", "exp": "節分は2月。「おには外」と豆をまきます。"}, {"q": "こいのぼりやかぶとをかざって、子どもがじょうぶに育つようにねがう行事は？", "opts": ["たんごのせっく", "ひな祭り", "七夕", "おぼん"], "ans": "たんごのせっく", "exp": "たんごのせっくは5月です。"}, {"q": "たんざくにねがいごとを書いて、ささにかざる行事は？", "opts": ["七夕", "お月見", "お花見", "節分"], "ans": "七夕", "exp": "七夕は7月です。"}, {"q": "7しゅるいの草が入ったおかゆを食べて、1年の健康をねがう行事は？", "opts": ["七草がゆ", "もちつき", "七五三", "田植え"], "ans": "七草がゆ", "exp": "七草がゆは1月です。"}, {"q": "お正月をむかえる準備として、もちをつく行事は？", "opts": ["もちつき", "七草がゆ", "お月見", "秋祭り"], "ans": "もちつき", "exp": "もちつきは12月です。"}, {"q": "だんごやすすきをかざって、月をながめる行事は？", "opts": ["お月見", "お花見", "七夕", "おぼん"], "ans": "お月見", "exp": "お月見は9月。とれた作物に感謝します。"}], "take": 5}, {"name": "年中行事って？", "color": "var(--orange)", "qs": [{"q": "季節や地いきに合わせた、さまざまな行事が行われている。", "opts": ["正しい", "正しくない"], "keep": true, "ans": "正しい", "exp": "年中行事は、季節や地いきに合わせて行われています。"}, {"q": "どの行事も、最近になってから始められた。", "opts": ["正しい", "正しくない"], "keep": true, "ans": "正しくない", "exp": "年中行事は、昔からずっと受けつがれてきた行事です。"}, {"q": "年中行事には、それぞれ思いやねがいがこめられている。", "opts": ["正しい", "正しくない"], "keep": true, "ans": "正しい", "exp": "子どもの成長、健康、豊作など、ねがいがこめられています。"}, {"q": "毎月、同じ行事が行われている。", "opts": ["正しい", "正しくない"], "keep": true, "ans": "正しくない", "exp": "毎月ではなく、毎年、同じ時期にくり返し行われます。"}, {"q": "年中行事は、毎年、同じころにくり返し行われている。", "opts": ["正しい", "正しくない"], "keep": true, "ans": "正しい", "exp": "だから「年中行事」といいます。"}, {"q": "七五三・ひな祭り・たんごのせっくには、どれも「子どもが元気に育つように」というねがいがこめられている。", "opts": ["正しい", "正しくない"], "keep": true, "ans": "正しい", "exp": "3つとも、子どもの成長をねがう行事です。"}], "take": 4}, {"name": "まちのお祭り", "color": "var(--purple)", "qs": [{"q": "昔から続くお祭りと、つながりが深いのはどれ？", "opts": ["作物のしゅうかく", "ごみのリサイクル", "市のハザードマップ"], "ans": "作物のしゅうかく", "exp": "お祭りには、作物がたくさんとれることや、とれたことへの感謝のねがいがこめられています。"}, {"q": "お祭りやおはやしは、今でもまちの人たちの（　　）であって、子どもから大人まで楽しみにしている。", "opts": ["楽しみ", "仕事", "ルール", "スピーチ"], "ans": "楽しみ", "exp": "まちの人たちの楽しみになっています。"}, {"q": "子どもから大人まで、多くの人が（　　）して、お祭りを行っている。", "opts": ["協力", "仕事", "ルール", "スピーチ"], "ans": "協力", "exp": "多くの人が協力して、お祭りを続けています。"}, {"q": "「これからも大切に守っていこう。」<br>昔から続く行事について、よい考え？", "opts": ["よい考え", "よくない考え"], "keep": true, "ans": "よい考え", "exp": "大切に守ることで、行事が受けつがれていきます。"}, {"q": "「自分も受けついで、伝えていきたい。」<br>昔から続く行事について、よい考え？", "opts": ["よい考え", "よくない考え"], "keep": true, "ans": "よい考え", "exp": "自分が受けつぐ人になる、という考えです。"}, {"q": "「たくさんあれば、数を少しへらそう。」<br>昔から続く行事について、よい考え？", "opts": ["よい考え", "よくない考え"], "keep": true, "ans": "よくない考え", "exp": "行事には大切なねがいがこめられているので、へらすのではなく受けついでいきます。"}, {"q": "「古い行事なので、やめてしまおう。」<br>昔から続く行事について、よい考え？", "opts": ["よい考え", "よくない考え"], "keep": true, "ans": "よくない考え", "exp": "古くから続いているからこそ、大切に伝えていきます。"}, {"q": "お祭りを受けついでいくために、わたしたちにできることは？", "opts": ["お祭りに参加したり、手伝ったりする", "お祭りのことを知らないままでいる", "お祭りの日は家にいる"], "ans": "お祭りに参加したり、手伝ったりする", "exp": "参加する、手伝う、知らせる、習うことが、受けつぐことにつながります。"}], "take": 6}];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function strip(t){return t.replace(/<[^>]+>/g,'')}
+function buildQuestions(){const qs=[];STAGES.forEach((st,si)=>{let l=shuffle(st.qs);if(st.take)l=l.slice(0,st.take);l.forEach(q=>qs.push(Object.assign({s:si},q,{opts:q.keep?q.opts:shuffle(q.opts)})))});return qs}
+let qs=[],idx=0,score=0,retry=[],inRetry=false,total=0,round=1;
+const card=document.getElementById('card'),bar=document.getElementById('bar'),tag=document.getElementById('stageTag');
+function speak(t){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(strip(t).replace(/（　　）/g,"まる、まる"));u.lang="ja-JP";u.rate=0.9;speechSynthesis.speak(u)}catch(e){}}
+function start(){const n=STAGES.reduce((a,s)=>a+(s.take||s.qs.length),0);
+ card.innerHTML=`<div class="center"><div class="emoji">${TOP}</div><p class="q">${STAGES.length}つのステージ、全部で${n}問！</p>
+ <div class="stagelist">${STAGES.map((s,i)=>`<div style="background:${s.color}">ステージ${i+1}　${s.name}</div>`).join("")}</div>
+ <p class="hint">まちがえた問題は、最後にもう一回出てくるよ。<br>終わったら、さいごの画面を先生に見せよう。</p><button class="btn" id="go">はじめる</button></div>`;
+ document.getElementById('go').onclick=()=>{qs=buildQuestions();total=qs.length;idx=0;score=0;retry=[];inRetry=false;show()};
+ bar.style.width="0%";tag.textContent="スタート";tag.style.background="var(--blue)"}
+function show(){const list=inRetry?retry:qs;
+ if(idx>=list.length){if(!inRetry&&retry.length){inRetry=true;idx=0;retryIntro();return}
+  if(inRetry){const left=list.filter(q=>!q.cleared);if(left.length){retry=left;idx=0;show();return}}return finish()}
+ const q=list[idx],st=STAGES[q.s];
+ tag.textContent=inRetry?"もう一回チャレンジ":`ステージ${q.s+1}　${st.name}`;tag.style.background=inRetry?"var(--orange)":st.color;
+ bar.style.width=inRetry?"100%":(idx/total*100)+"%";
+ card.innerHTML=`${q.emo?`<div class="emoji">${q.emo}</div>`:""}<p class="q">${q.q}</p><p class="hint">1つえらぼう</p>${q.svg?`<div class="fig">${q.svg}</div>`:""}
+ <div class="opts ${q.opts.some(o=>o.length>12)?'one':''}">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div>
+ <div class="fb" id="fb"></div><div class="row"><button class="btn ghost" id="read">🔊 よみあげ</button><button class="btn" id="next" style="display:none">つぎへ ▶</button></div>`;
+ document.getElementById('read').onclick=()=>speak(q.q+"。"+q.opts.join("、"));
+ const btns=[...card.querySelectorAll('.opt')];
+ btns.forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.i],ok=o===q.ans;
+  btns.forEach(x=>{const ox=q.opts[+x.dataset.i];x.disabled=true;if(ox===q.ans)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  const fb=document.getElementById('fb');
+  if(ok){fb.className="fb ok";fb.innerHTML="⭕ せいかい！ "+q.exp;if(!inRetry)score++;q.cleared=true}
+  else{fb.className="fb ng";fb.innerHTML="❌ ざんねん。こたえは「"+q.ans+"」。<br>"+q.exp;if(!inRetry)retry.push(q);q.cleared=false}
+  const n=document.getElementById('next');n.style.display="inline-block";n.onclick=()=>{idx++;show()}})}
+function retryIntro(){tag.textContent="もう一回チャレンジ";tag.style.background="var(--orange)";bar.style.width="100%";
+ card.innerHTML=`<div class="center"><div class="emoji">💪</div><p class="q">ここまで ${total}問中 <b>${score}問</b> せいかい！</p><p class="hint">まちがえた${retry.length}問に、もう一回チャレンジしよう。</p><button class="btn" id="go">チャレンジ</button></div>`;
+ document.getElementById('go').onclick=()=>show()}
+function finish(){tag.textContent="クリア！";tag.style.background="var(--green)";bar.style.width="100%";
+ const msg=score===total?"パーフェクト！🎉":score>=total*0.8?"すばらしい！":score>=total*0.6?"よくがんばったね！":"まちがえたところを、もう一回見直そう！";
+ card.innerHTML=`<div class="center"><div class="emoji">🏆</div><p class="result">1回目のせいかい</p><div class="big">${score} / ${total}</div><p class="q">${msg}</p>
+ <p class="hint">この画面を先生に見せよう。<br>まちがえた問題は、全部やり直しできたよ。</p><button class="btn" id="again">2周目（問題や順番が変わるよ）</button><p class="small" style="margin-top:14px">${round}周目</p></div>`;
+ document.getElementById('again').onclick=()=>{round++;qs=buildQuestions();total=qs.length;idx=0;score=0;retry=[];inRetry=false;show()}}
+start();
+</script></body></html>
